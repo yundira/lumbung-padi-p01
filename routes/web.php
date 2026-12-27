@@ -351,7 +351,9 @@ Route::middleware('auth')->group(function () {
     return view('admin.pengguna');
 })->name('admin.users.index');
 
+
 Route::post('/pengguna', [\App\Http\Controllers\UserController::class, 'store']);
 Route::put('/pengguna/{id}', [\App\Http\Controllers\UserController::class, 'update']);
 Route::delete('/pengguna/{id}', [\App\Http\Controllers\UserController::class, 'destroy']);
+    });
 });
