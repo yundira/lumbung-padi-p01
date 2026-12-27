@@ -345,7 +345,8 @@ Route::middleware('auth')->group(function () {
             abort_unless(auth()->user()->role === 'admin_desa', 403);
             return view('admin.distribusi_warga');
         })->name('admin.distribusi.index');
-Route::get('/pengguna', function () {
+
+       Route::get('/pengguna', function () {
     abort_unless(auth()->user()->role === 'admin_desa', 403);
     return view('admin.pengguna');
 })->name('admin.users.index');
@@ -353,5 +354,4 @@ Route::get('/pengguna', function () {
 Route::post('/pengguna', [\App\Http\Controllers\UserController::class, 'store']);
 Route::put('/pengguna/{id}', [\App\Http\Controllers\UserController::class, 'update']);
 Route::delete('/pengguna/{id}', [\App\Http\Controllers\UserController::class, 'destroy']);
-    });
 });
