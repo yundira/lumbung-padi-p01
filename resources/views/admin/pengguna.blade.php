@@ -111,26 +111,7 @@ function renderUsers() {
   `).join('');
 }
 
-document.getElementById('form-user').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const id = document.getElementById('user_id').value;
-  const payload = {
-    name: document.getElementById('user_name').value,
-    email: document.getElementById('user_email').value,
-    role: document.getElementById('user_role').value,
-    poktan: document.getElementById('user_poktan').value,
-  };
 
-  if (id) {
-    const idx = daftarUsers.findIndex(x => x.id == id);
-    if (idx !== -1) daftarUsers[idx] = { ...daftarUsers[idx], ...payload };
-  } else {
-    daftarUsers.push({ id: Date.now(), ...payload });
-  }
-  document.getElementById('alert-user').innerHTML = `<div class="p-3.5 rounded-DEFAULT bg-primary-container text-on-primary-container font-body text-body-md">Data pengguna berhasil disimpan.</div>`;
-  resetFormUser();
-  renderUsers();
-});
 
 function editUser(id) {
   const u = daftarUsers.find(x => x.id === id);
